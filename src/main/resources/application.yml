@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: class3-dynamodb
+  # Carrega variaveis do .env se existir (override). optional: nao falha se ausente.
+  config:
+    import: "optional:file:.env[.properties]"
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-stacktrace: never   # nao vaza stack trace nas respostas de erro
+
+# Actuator: expoe APENAS /health
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+# Nome da tabela DynamoDB - sem hardcode no service (override via AWS_DYNAMODB_TABLE)
+aws:
+  dynamodb:
+    table: ${AWS_DYNAMODB_TABLE:academia-java-aws}
